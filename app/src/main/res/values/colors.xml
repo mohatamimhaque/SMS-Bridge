@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand_violet">#6D28D9</color>
+    <color name="brand_teal">#0D9488</color>
+    <color name="brand_teal_icon_bg">#046C77</color>
+    <color name="splash_bg_light">#F5F7FC</color>
+    <color name="splash_bg_dark">#070912</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>

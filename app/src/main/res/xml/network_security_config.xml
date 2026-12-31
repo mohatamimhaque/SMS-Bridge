@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- App-level WebhookValidator enforces HTTPS and blocks private/LAN endpoints by default.
+         Cleartext is permitted here solely so the user's explicit opt-in LAN testing toggle
+         can reach local development servers (e.g., http://192.168.x.x). -->
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

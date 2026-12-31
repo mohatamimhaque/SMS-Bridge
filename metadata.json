@@ -1,0 +1,6 @@
+{
+  "name": "SMS Bridge",
+  "description": "SMS Bridge is an Android utility that securely forwards user-authorized incoming SMS events to a configurable webhook with persistent offline queueing, sequential delivery, filtering, retry management, and detailed diagnostics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
