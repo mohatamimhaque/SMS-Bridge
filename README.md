@@ -12,7 +12,7 @@
 ![n8n Ready](https://img.shields.io/badge/n8n-Webhook_Ready-EA4B71?style=flat-square&logo=n8n&logoColor=white)
 ![Architecture](https://img.shields.io/badge/Architecture-MVVM_%2B_Hilt_%2B_Room-475569?style=flat-square)
 
-*Developed by **Mohatamim*** | `© 2026 Mohatamim. All rights reserved.`
+*Developed by **Mohatamim*** | Built with [Google AI Studio](https://aistudio.google.com/) | `© 2026 Mohatamim. All rights reserved.`
 
 [Features](#complete-feature-list) | [How It Works](#how-it-works) | [App Setup](#how-to-setup-the-app) | [Webhook Spec](#webhook-specification) | [Language Guides](#receiver-setup-by-language) | [n8n Setup](#n8n-setup-guide) | [GitHub Setup](#github-setup)
 
@@ -1101,7 +1101,12 @@ If building signed APKs or AABs in CI, add these secrets under **Repository Sett
 3. Run tests before pushing: `./gradlew :app:test`
 4. Commit and open a Pull Request
 
+## Acknowledgments
+
+Special thanks to **[Google AI Studio](https://aistudio.google.com/)** for assisting in building and accelerating the development of SMS Bridge.
+
 ## License and Author
 
 Developed by **Mohatamim**  
+Built with [Google AI Studio](https://aistudio.google.com/)  
 `© 2026 Mohatamim. All rights reserved.`
