@@ -272,12 +272,34 @@ Every example checks `X-API-Key` against `WEBHOOK_SECRET` with timing-safe compa
 >   -d '{"event":"webhook.test","event_id":"test-001","test":true,"sender":"+15550199","message":"Hello from curl","sent_at":"2026-12-27T08:30:00Z","device":{"platform":"android","app":"SMS Bridge"}}'
 > ```
 
+### Before You Start (All Languages)
+1. Open **SMS Bridge > Webhook > Auth Header**, choose **API Key** (`X-API-Key`), tap **Generate**, and tap **Copy Key**.
+2. Use that exact value as `WEBHOOK_SECRET` on your server.
+3. For local testing on your LAN (`http://192.168.x.x`), enable **Allow LAN URLs** in SMS Bridge **Webhook** settings, or expose your local server with HTTPS (for example via Cloudflare Tunnel or ngrok).
+
 <details>
 <summary><strong>1. JavaScript (Zero-Dependency Node.js <code>http</code>)</strong></summary>
 
-```bash
-WEBHOOK_SECRET=your_key node webhook.js
-```
+**Setup Steps:**
+1. Make sure **Node.js 18+** is installed.
+2. Create a folder and initialize ES modules:
+   ```bash
+   mkdir sms-webhook && cd sms-webhook
+   npm init -y
+   npm pkg set type=module
+   ```
+3. Save the code below as `webhook.js`.
+4. Set `WEBHOOK_SECRET` and start the server:
+   - macOS / Linux:
+     ```bash
+     WEBHOOK_SECRET=your_key node webhook.js
+     ```
+   - Windows (PowerShell):
+     ```powershell
+     $env:WEBHOOK_SECRET="your_key"
+     node webhook.js
+     ```
+5. Use `http://<your-ip>:3000/webhook` (or your HTTPS tunnel URL) in SMS Bridge.
 
 ```javascript
 // webhook.js
@@ -326,10 +348,27 @@ http.createServer((req, res) => {
 <details>
 <summary><strong>2. Node.js (Express)</strong></summary>
 
-```bash
-npm init -y && npm i express
-WEBHOOK_SECRET=your_key node server.js
-```
+**Setup Steps:**
+1. Create a folder, initialize npm, enable ES modules, and install Express:
+   ```bash
+   mkdir sms-express && cd sms-express
+   npm init -y
+   npm pkg set type=module
+   npm install express
+   ```
+2. Save the code below as `server.js`.
+3. Replace the in-memory `seen` `Set` with Redis or your database for production so duplicates are still ignored after restarts.
+4. Set `WEBHOOK_SECRET` and run the server:
+   - macOS / Linux:
+     ```bash
+     WEBHOOK_SECRET=your_key node server.js
+     ```
+   - Windows (PowerShell):
+     ```powershell
+     $env:WEBHOOK_SECRET="your_key"
+     node server.js
+     ```
+5. Use `http://<your-ip>:3000/webhook` (or your HTTPS domain / tunnel URL) in SMS Bridge.
 
 ```javascript
 // server.js
@@ -370,10 +409,27 @@ app.listen(3000, () => console.log("Listening on :3000/webhook"));
 <details>
 <summary><strong>3. React.js / Next.js (App Router and Live Feed Component)</strong></summary>
 
-```bash
-npx create-next-app@latest sms-hook
-# Add WEBHOOK_SECRET=your_key to .env.local
-```
+**Setup Steps:**
+1. Create a Next.js app (or open an existing one):
+   ```bash
+   npx create-next-app@latest sms-hook
+   cd sms-hook
+   ```
+   Choose **App Router** when prompted.
+2. Add your secret key to `.env.local` in the project root:
+   ```env
+   WEBHOOK_SECRET=your_key
+   ```
+   Do not prefix it with `NEXT_PUBLIC_`, so the secret stays server-side only.
+3. Create the API route at `app/api/webhook/route.js` (or `src/app/api/webhook/route.js` if you enabled `src/`).
+4. Create `components/SmsFeed.jsx` and render `<SmsFeed />` inside `app/page.js`.
+5. Start the app locally (or deploy to Vercel / another host and set `WEBHOOK_SECRET` in the host environment variables):
+   ```bash
+   npm run dev
+   ```
+6. Use `https://your-domain.com/api/webhook` (or `http://<your-ip>:3000/api/webhook` for LAN testing) in SMS Bridge.
+
+> **Note:** In serverless hosts, in-memory arrays reset between cold starts. Store incoming events in a database (such as PostgreSQL, Supabase, or MongoDB) for production use.
 
 ```javascript
 // app/api/webhook/route.js
@@ -439,10 +495,31 @@ export default function SmsFeed() {
 <details>
 <summary><strong>4. Python (FastAPI)</strong></summary>
 
-```bash
-pip install fastapi uvicorn
-WEBHOOK_SECRET=your_key uvicorn app:app --host 0.0.0.0 --port 8000
-```
+**Setup Steps:**
+1. Make sure **Python 3.10+** is installed, then create a virtual environment:
+   ```bash
+   mkdir sms-fastapi && cd sms-fastapi
+   python -m venv .venv
+   ```
+   Activate it:
+   - macOS / Linux: `source .venv/bin/activate`
+   - Windows (PowerShell): `.venv\Scripts\Activate.ps1`
+2. Install dependencies:
+   ```bash
+   pip install fastapi uvicorn
+   ```
+3. Save the code below as `app.py`.
+4. Set `WEBHOOK_SECRET` and start Uvicorn:
+   - macOS / Linux:
+     ```bash
+     WEBHOOK_SECRET=your_key uvicorn app:app --host 0.0.0.0 --port 8000
+     ```
+   - Windows (PowerShell):
+     ```powershell
+     $env:WEBHOOK_SECRET="your_key"
+     uvicorn app:app --host 0.0.0.0 --port 8000
+     ```
+5. Use `http://<your-ip>:8000/webhook` (or your HTTPS domain / tunnel URL) in SMS Bridge.
 
 ```python
 # app.py
@@ -477,10 +554,34 @@ async def webhook(req: Request):
 <details>
 <summary><strong>5. Python (Flask)</strong></summary>
 
-```bash
-pip install flask
-WEBHOOK_SECRET=your_key flask --app app run --host 0.0.0.0 --port 5000
-```
+**Setup Steps:**
+1. Create and activate a virtual environment:
+   ```bash
+   mkdir sms-flask && cd sms-flask
+   python -m venv .venv
+   ```
+   - macOS / Linux: `source .venv/bin/activate`
+   - Windows (PowerShell): `.venv\Scripts\Activate.ps1`
+2. Install Flask (and `gunicorn` for production hosting on Linux):
+   ```bash
+   pip install flask gunicorn
+   ```
+3. Save the code below as `app.py`.
+4. Set `WEBHOOK_SECRET` and run the server:
+   - macOS / Linux:
+     ```bash
+     WEBHOOK_SECRET=your_key flask --app app run --host 0.0.0.0 --port 5000
+     ```
+   - Windows (PowerShell):
+     ```powershell
+     $env:WEBHOOK_SECRET="your_key"
+     flask --app app run --host 0.0.0.0 --port 5000
+     ```
+   - Production (Linux):
+     ```bash
+     WEBHOOK_SECRET=your_key gunicorn -w 2 -b 0.0.0.0:5000 app:app
+     ```
+5. Use `http://<your-ip>:5000/webhook` (or your HTTPS domain / tunnel URL) in SMS Bridge.
 
 ```python
 # app.py
@@ -514,9 +615,21 @@ def webhook():
 <details>
 <summary><strong>6. PHP (Plain)</strong></summary>
 
-```bash
-WEBHOOK_SECRET=your_key php -S 0.0.0.0:8080 webhook.php
-```
+**Setup Steps:**
+1. Make sure **PHP 8.0+** is installed.
+2. Create a folder and save the code below as `webhook.php`.
+3. Set `WEBHOOK_SECRET` and start the built-in PHP server (or place `webhook.php` behind Nginx / Apache with HTTPS for production):
+   - macOS / Linux:
+     ```bash
+     WEBHOOK_SECRET=your_key php -S 0.0.0.0:8080 webhook.php
+     ```
+   - Windows (PowerShell):
+     ```powershell
+     $env:WEBHOOK_SECRET="your_key"
+     php -S 0.0.0.0:8080 webhook.php
+     ```
+4. For Apache/Nginx production hosting, set `WEBHOOK_SECRET` in your server environment or PHP-FPM pool config.
+5. Use `http://<your-ip>:8080/webhook.php` (or `https://your-domain.com/webhook.php`) in SMS Bridge.
 
 ```php
 <?php
@@ -552,6 +665,35 @@ echo json_encode(["ok" => true]);
 <details>
 <summary><strong>7. PHP (Laravel)</strong></summary>
 
+**Setup Steps:**
+1. Open your Laravel project (or create one):
+   ```bash
+   composer create-project laravel/laravel sms-laravel
+   cd sms-laravel
+   ```
+   On Laravel 11+, enable API routes if `routes/api.php` does not exist yet:
+   ```bash
+   php artisan install:api
+   ```
+2. Add your secret key to `.env`:
+   ```env
+   WEBHOOK_SECRET=your_key
+   ```
+3. Add this entry to `config/services.php` so it keeps working after `php artisan config:cache`:
+   ```php
+   'sms_bridge' => [
+       'secret' => env('WEBHOOK_SECRET', ''),
+   ],
+   ```
+4. Paste the route below into `routes/api.php`.
+5. Make sure a cache driver is configured (for example `CACHE_STORE=database` or `redis`) so `Cache::add(...)` persists across requests for deduplication.
+6. Clear cached config and run the server (or deploy behind Nginx / Apache with HTTPS):
+   ```bash
+   php artisan config:clear
+   php artisan serve --host=0.0.0.0 --port=8000
+   ```
+7. Use `https://your-domain.com/api/webhook` (or `http://<your-ip>:8000/api/webhook` for LAN testing) in SMS Bridge.
+
 ```php
 // routes/api.php
 use Illuminate\Http\Request;
@@ -586,9 +728,30 @@ Route::post('/webhook', function (Request $request) {
 <details>
 <summary><strong>8. Go (<code>net/http</code>)</strong></summary>
 
-```bash
-WEBHOOK_SECRET=your_key go run main.go
-```
+**Setup Steps:**
+1. Make sure **Go 1.21+** is installed.
+2. Create a folder and initialize the Go module:
+   ```bash
+   mkdir sms-go && cd sms-go
+   go mod init sms-go
+   ```
+3. Save the code below as `main.go`.
+4. Set `WEBHOOK_SECRET` and run it:
+   - macOS / Linux:
+     ```bash
+     WEBHOOK_SECRET=your_key go run main.go
+     ```
+   - Windows (PowerShell):
+     ```powershell
+     $env:WEBHOOK_SECRET="your_key"
+     go run main.go
+     ```
+5. To deploy a compiled binary on a server:
+   ```bash
+   go build -o sms-webhook main.go
+   WEBHOOK_SECRET=your_key ./sms-webhook
+   ```
+6. Use `http://<your-ip>:8080/webhook` (or your HTTPS reverse proxy URL) in SMS Bridge.
 
 ```go
 // main.go
@@ -655,6 +818,17 @@ func main() {
 }
 ```
 </details>
+
+### Connect and Verify Your Receiver
+1. Make sure your server is reachable from your phone (public HTTPS domain, tunnel URL, or local IP with **Allow LAN URLs** turned on).
+2. In **SMS Bridge > Webhook**, enter your endpoint URL (for example `https://your-domain.com/webhook`).
+3. Turn on **Auth Header**, select **API Key** (`X-API-Key`), and paste the same secret used for `WEBHOOK_SECRET`.
+4. Tap **Save**, then tap **Test > Send Demo**.
+5. Confirm:
+   - Matching key returns **HTTP `200`**.
+   - Wrong or missing key returns **HTTP `401`**.
+   - Sending the same `event_id` twice is processed only once and returns **HTTP `200`**.
+
 
 ---
 
