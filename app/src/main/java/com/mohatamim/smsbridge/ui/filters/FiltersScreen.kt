@@ -2,7 +2,6 @@ package com.mohatamim.smsbridge.ui.filters
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -35,9 +34,7 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.FloatingActionButton
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -48,8 +45,6 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -77,7 +72,6 @@ import com.mohatamim.smsbridge.ui.components.EmptyStatePanel
 import com.mohatamim.smsbridge.ui.components.GlassTopBar
 import com.mohatamim.smsbridge.ui.components.SectionHeader
 import com.mohatamim.smsbridge.ui.components.StatusBadge
-import com.mohatamim.smsbridge.ui.components.bridgeChipBorder
 import com.mohatamim.smsbridge.ui.components.bridgeChipColors
 import com.mohatamim.smsbridge.ui.theme.LocalGlassTokens
 import com.mohatamim.smsbridge.ui.theme.LocalSemanticColors
